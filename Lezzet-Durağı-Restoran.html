@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lezzet Durağı - Premium Restoran | İstanbul'un En Lüks Yemek Deneyimi</title>
+    <meta name="description" content="Lezzet Durağı'nda unutulmaz lezzetler ve premium hizmet. İstanbul'un kalbinde modern Türk mutfağının en seçkin örneklerini deneyimleyin. Rezervasyon için hemen arayın.">
+    <meta name="keywords" content="restoran, lüks yemek, İstanbul restoran, Türk mutfağı, rezervasyon, premium dining">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <link rel="icon" href="Yaka&Co.ico" type="image/x-icon">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#B8860B',
+                        secondary: '#800000'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    },
+                    fontFamily: {
+                        'playfair': ['Playfair Display', 'serif'],
+                        'montserrat': ['Montserrat', 'sans-serif'],
+                        'pacifico': ['Pacifico', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :where([class^="ri-"])::before { 
+            content: "\f3c2"; 
+        }
+        
+        * {
+            scroll-behavior: smooth;
+        }
+        
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .bounce-arrow {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        .hover-lift {
+            transition: all 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-transparent {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #FFFAF0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loading-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #B8860B;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .menu-card {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(184, 134, 11, 0.1);
+        }
+        
+        .menu-card:hover {
+            border-color: rgba(184, 134, 11, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .gallery-item {
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-item img {
+            transition: transform 0.3s ease;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #B8860B;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #996F0A;
+        }
+        
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="font-montserrat">
+    <div class="loading-screen" id="loadingScreen">
+        <div class="text-center">
+            <div class="spinner mx-auto mb-4"></div>
+            <p class="text-primary font-playfair text-xl">Lezzet Durağı Yükleniyor...</p>
+        </div>
+    </div>
+
+    <nav class="fixed top-0 w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <h1 class="font-pacifico text-2xl text-primary">Lezzet Durağı</h1>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="text-white-700 hover:text-primary transition-colors duration-300 font-medium">Anasayfa</a>
+                        <a href="#menu" class="text-gray-700 hover:text-primary transition-colors duration-300 font-medium">Menü</a>
+                        <a href="#about" class="text-gray-700 hover:text-primary transition-colors duration-300 font-medium">Hakkımızda</a>
+                        <a href="#contact" class="text-gray-700 hover:text-primary transition-colors duration-300 font-medium">İletişim</a>
+                    </div>
+                </div>
+                
+                <button class="md:hidden text-gray-700 hover:text-primary" id="mobileMenuBtn">
+                    <div class="w-6 h-6 flex items-center justify-center">
+                        <i class="ri-menu-line ri-lg"></i>
+                    </div>
+                </button>
+            </div>
+        </div>
+        
+        <div class="mobile-menu fixed top-0 right-0 w-64 h-full bg-white shadow-lg z-40" id="mobileMenu">
+            <div class="p-6">
+                <button class="absolute top-4 right-4 text-gray-700" id="closeMobileMenu">
+                    <div class="w-6 h-6 flex items-center justify-center">
+                        <i class="ri-close-line ri-lg"></i>
+                    </div>
+                </button>
+                <div class="mt-8 space-y-4">
+                    <a href="#home" class="block text-gray-700 hover:text-primary transition-colors duration-300 font-medium">Anasayfa</a>
+                    <a href="#menu" class="block text-gray-700 hover:text-primary transition-colors duration-300 font-medium">Menü</a>
+                    <a href="#about" class="block text-gray-700 hover:text-primary transition-colors duration-300 font-medium">Hakkımızda</a>
+                    <a href="#contact" class="block text-gray-700 hover:text-primary transition-colors duration-300 font-medium">İletişim</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="relative h-screen parallax flex items-center justify-center" style="background-image: url('https://readdy.ai/api/search-image?query=Elegant%20luxury%20restaurant%20interior%20with%20warm%20golden%20lighting%2C%20sophisticated%20dining%20atmosphere%2C%20modern%20Turkish%20cuisine%20setting%2C%20professional%20food%20photography%2C%20high-end%20restaurant%20ambiance%2C%20soft%20warm%20lighting%2C%20clean%20minimalist%20design%2C%20premium%20dining%20experience%2C%20sophisticated%20table%20setting%20with%20golden%20accents&width=1920&height=1080&seq=hero1&orientation=landscape');">
+        <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+        <div class="relative z-10 text-center text-white px-4 fade-in">
+            <h1 class="font-playfair text-5xl md:text-7xl font-bold mb-6">Lezzet Durağı</h1>
+            <p class="text-xl md:text-2xl mb-8 font-light">İstanbul'un En Seçkin Lezzet Deneyimi</p>
+            <button class="bg-primary hover:bg-yellow-600 text-white px-8 py-4 !rounded-button font-semibold text-lg transition-all duration-300 hover:scale-105 whitespace-nowrap">
+                Rezervasyon Yap
+            </button>
+        </div>
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white bounce-arrow">
+            <div class="w-8 h-8 flex items-center justify-center">
+                <i class="ri-arrow-down-line ri-2x"></i>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="font-playfair text-4xl md:text-5xl font-bold text-gray-800 mb-4">Öne Çıkan Lezzetler</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">Şefimizin özel tarifleriyle hazırlanan, damak zevkinizi şımartacak eşsiz lezzetler</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="hover-lift bg-white rounded-lg shadow-lg overflow-hidden fade-in">
+                    <img src="https://readdy.ai/api/search-image?query=Premium%20Turkish%20lamb%20dish%20with%20elegant%20plating%2C%20professional%20food%20photography%2C%20golden%20lighting%2C%20sophisticated%20restaurant%20presentation%2C%20high-end%20cuisine%2C%20artistic%20food%20styling%2C%20luxury%20dining%20experience%2C%20warm%20ambient%20lighting%2C%20clean%20white%20background&width=400&height=300&seq=dish1&orientation=landscape" alt="Kuzu Tandır" class="w-full h-64 object-cover object-top">
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <div class="w-6 h-6 flex items-center justify-center mr-2">
+                                <i class="ri-restaurant-line text-primary"></i>
+                            </div>
+                            <h3 class="font-playfair text-2xl font-semibold text-gray-800">Özel Kuzu Tandır</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">7 saat yavaş pişirilen kuzu eti, özel baharatlar ve taze sebzeler eşliğinde</p>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-4 h-4 flex items-center justify-center">
+                                <i class="ri-leaf-line text-green-500"></i>
+                            </div>
+                            <span class="text-sm text-gray-500">Organik</span>
+                            <div class="w-4 h-4 flex items-center justify-center">
+                                <i class="ri-fire-line text-red-500"></i>
+                            </div>
+                            <span class="text-sm text-gray-500">Acılı</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hover-lift bg-white rounded-lg shadow-lg overflow-hidden fade-in">
+                    <img src="https://readdy.ai/api/search-image?query=Gourmet%20sea%20bass%20fillet%20with%20Mediterranean%20herbs%2C%20elegant%20restaurant%20plating%2C%20professional%20food%20photography%2C%20sophisticated%20presentation%2C%20luxury%20dining%2C%20artistic%20food%20styling%2C%20warm%20golden%20lighting%2C%20premium%20seafood%20dish%2C%20clean%20white%20background&width=400&height=300&seq=dish2&orientation=landscape" alt="Levrek Fileto" class="w-full h-64 object-cover object-top">
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <div class="w-6 h-6 flex items-center justify-center mr-2">
+                                <i class="ri-fish-line text-primary"></i>
+                            </div>
+                            <h3 class="font-playfair text-2xl font-semibold text-gray-800">Levrek Fileto</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Taze deniz levreği, akdeniz otları ve limon sosu ile özenle hazırlanmış</p>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-4 h-4 flex items-center justify-center">
+                                <i class="ri-heart-line text-red-500"></i>
+                            </div>
+                            <span class="text-sm text-gray-500">Sağlıklı</span>
+                            <div class="w-4 h-4 flex items-center justify-center">
+                                <i class="ri-drop-line text-blue-500"></i>
+                            </div>
+                            <span class="text-sm text-gray-500">Taze</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hover-lift bg-white rounded-lg shadow-lg overflow-hidden fade-in">
+                    <img src="https://readdy.ai/api/search-image?query=Artisanal%20Turkish%20dessert%20baklava%20with%20pistachios%2C%20elegant%20presentation%2C%20professional%20food%20photography%2C%20luxury%20dessert%20styling%2C%20golden%20honey%20glaze%2C%20sophisticated%20plating%2C%20warm%20ambient%20lighting%2C%20premium%20Turkish%20sweets%2C%20clean%20white%20background&width=400&height=300&seq=dish3&orientation=landscape" alt="Özel Baklava" class="w-full h-64 object-cover object-top">
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <div class="w-6 h-6 flex items-center justify-center mr-2">
+                                <i class="ri-cake-3-line text-primary"></i>
+                            </div>
+                            <h3 class="font-playfair text-2xl font-semibold text-gray-800">Özel Baklava</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">El yapımı yufka, Antep fıstığı ve özel şerbetimizle hazırlanan geleneksel lezzet</p>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-4 h-4 flex items-center justify-center">
+                                <i class="ri-star-line text-yellow-500"></i>
+                            </div>
+                            <span class="text-sm text-gray-500">Özel Tarif</span>
+                            <div class="w-4 h-4 flex items-center justify-center">
+                                <i class="ri-hand-heart-line text-pink-500"></i>
+                            </div>
+                            <span class="text-sm text-gray-500">El Yapımı</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <img src="https://readdy.ai/api/search-image?query=Professional%20chef%20in%20elegant%20restaurant%20kitchen%2C%20modern%20Turkish%20cuisine%20preparation%2C%20sophisticated%20culinary%20artistry%2C%20warm%20golden%20lighting%2C%20luxury%20restaurant%20interior%2C%20professional%20food%20preparation%2C%20high-end%20kitchen%20environment%2C%20culinary%20expertise%2C%20sophisticated%20dining%20atmosphere&width=600&height=500&seq=chef1&orientation=landscape" alt="Şefimiz" class="rounded-lg shadow-lg w-full object-cover object-top">
+                </div>
+                <div class="fade-in">
+                    <h2 class="font-playfair text-4xl md:text-5xl font-bold text-gray-800 mb-6">Hikayemiz</h2>
+                    <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+                        2010 yılında İstanbul'un kalbinde kurulan Lezzet Durağı, geleneksel Türk mutfağının modern yorumlarını sunan prestijli bir restoran olarak yolculuğuna başladı. Şef Mehmet Özkan'ın liderliğindeki deneyimli ekibimiz, her tabakta sanat eseri yaratmak için özenle çalışıyor.
+                    </p>
+                    <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                        Organik ve yerel ürünleri tercih ederek, sürdürülebilir mutfak anlayışıyla misafirlerimize unutulmaz lezzet deneyimleri sunuyoruz. Her yemek, tutkuyla hazırlanmış bir hikaye anlatır.
+                    </p>
+                    <div class="grid grid-cols-3 gap-6">
+                        <div class="text-center">
+                            <div class="w-12 h-12 flex items-center justify-center mx-auto mb-2">
+                                <i class="ri-award-line text-primary ri-2x"></i>
+                            </div>
+                            <p class="font-semibold text-gray-800">15+ Ödül</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 flex items-center justify-center mx-auto mb-2">
+                                <i class="ri-user-heart-line text-primary ri-2x"></i>
+                            </div>
+                            <p class="font-semibold text-gray-800">50K+ Mutlu Misafir</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 flex items-center justify-center mx-auto mb-2">
+                                <i class="ri-time-line text-primary ri-2x"></i>
+                            </div>
+                            <p class="font-semibold text-gray-800">15 Yıl Deneyim</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="menu" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="font-playfair text-4xl md:text-5xl font-bold text-gray-800 mb-4">Menümüz</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">Şefimizin özenle seçtiği malzemelerle hazırlanan özel lezzetlerimizi keşfedin</p>
+            </div>
+            
+            <div class="flex justify-center mb-12 fade-in">
+                <div class="bg-gray-100 rounded-full p-1">
+                    <button class="px-6 py-2 rounded-full bg-primary text-white transition-all duration-300 whitespace-nowrap" data-category="all">Tümü</button>
+                    <button class="px-6 py-2 rounded-full text-gray-600 hover:bg-white transition-all duration-300 whitespace-nowrap" data-category="appetizers">Mezeler</button>
+                    <button class="px-6 py-2 rounded-full text-gray-600 hover:bg-white transition-all duration-300 whitespace-nowrap" data-category="mains">Ana Yemekler</button>
+                    <button class="px-6 py-2 rounded-full text-gray-600 hover:bg-white transition-all duration-300 whitespace-nowrap" data-category="desserts">Tatlılar</button>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="menu-card bg-white rounded-lg p-6 shadow-sm fade-in" data-category="appetizers">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="font-playfair text-xl font-semibold text-gray-800 mb-2">Çoban Salatası</h3>
+                            <p class="text-gray-600 text-sm">Taze domates, salatalık, soğan ve maydanoz</p>
+                        </div>
+                        <span class="text-primary font-bold text-lg">₺45</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-4 h-4 flex items-center justify-center">
+                            <i class="ri-leaf-line text-green-500"></i>
+                        </div>
+                        <span class="text-xs text-gray-500">Vejetaryen</span>
+                    </div>
+                </div>
+                
+                <div class="menu-card bg-white rounded-lg p-6 shadow-sm fade-in" data-category="appetizers">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="font-playfair text-xl font-semibold text-gray-800 mb-2">Humus</h3>
+                            <p class="text-gray-600 text-sm">Geleneksel nohut ezmesi, zeytinyağı ve baharatlar</p>
+                        </div>
+                        <span class="text-primary font-bold text-lg">₺38</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-4 h-4 flex items-center justify-center">
+                            <i class="ri-leaf-line text-green-500"></i>
+                        </div>
+                        <span class="text-xs text-gray-500">Vegan</span>
+                    </div>
+                </div>
+                
+                <div class="menu-card bg-white rounded-lg p-6 shadow-sm fade-in" data-category="mains">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="font-playfair text-xl font-semibold text-gray-800 mb-2">Adana Kebap</h3>
+                            <p class="text-gray-600 text-sm">Özel baharatlarla marine edilmiş dana eti</p>
+                        </div>
+                        <span class="text-primary font-bold text-lg">₺125</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-4 h-4 flex items-center justify-center">
+                            <i class="ri-fire-line text-red-500"></i>
+                        </div>
+                        <span class="text-xs text-gray-500">Acılı</span>
+                    </div>
+                </div>
+                
+                <div class="menu-card bg-white rounded-lg p-6 shadow-sm fade-in" data-category="mains">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="font-playfair text-xl font-semibold text-gray-800 mb-2">Somon Teriyaki</h3>
+                            <p class="text-gray-600 text-sm">Taze somon fileto, teriyaki sosu ve sebzeler</p>
+                        </div>
+                        <span class="text-primary font-bold text-lg">₺145</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-4 h-4 flex items-center justify-center">
+                            <i class="ri-heart-line text-red-500"></i>
+                        </div>
+                        <span class="text-xs text-gray-500">Sağlıklı</span>
+                    </div>
+                </div>
+                
+                <div class="menu-card bg-white rounded-lg p-6 shadow-sm fade-in" data-category="desserts">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="font-playfair text-xl font-semibold text-gray-800 mb-2">Künefe</h3>
+                            <p class="text-gray-600 text-sm">Sıcak künefe, dondurma ve antep fıstığı</p>
+                        </div>
+                        <span class="text-primary font-bold text-lg">₺65</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-4 h-4 flex items-center justify-center">
+                            <i class="ri-fire-line text-orange-500"></i>
+                        </div>
+                        <span class="text-xs text-gray-500">Sıcak</span>
+                    </div>
+                </div>
+                
+                <div class="menu-card bg-white rounded-lg p-6 shadow-sm fade-in" data-category="desserts">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <h3 class="font-playfair text-xl font-semibold text-gray-800 mb-2">Tiramisu</h3>
+                            <p class="text-gray-600 text-sm">İtalyan klasiği, özel kahve aroması</p>
+                        </div>
+                        <span class="text-primary font-bold text-lg">₺55</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-4 h-4 flex items-center justify-center">
+                            <i class="ri-cup-line text-brown-500"></i>
+                        </div>
+                        <span class="text-xs text-gray-500">Kahveli</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="font-playfair text-4xl md:text-5xl font-bold text-gray-800 mb-4">Galeri</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">Restoranımızın atmosferi ve lezzetli yemeklerimizden kareler</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="gallery-item rounded-lg overflow-hidden shadow-lg fade-in">
+                    <img src="https://readdy.ai/api/search-image?query=Elegant%20restaurant%20interior%20with%20warm%20golden%20lighting%2C%20luxury%20dining%20room%2C%20sophisticated%20table%20settings%2C%20modern%20Turkish%20restaurant%20ambiance%2C%20professional%20interior%20photography%2C%20high-end%20dining%20atmosphere%2C%20warm%20ambient%20lighting&width=300&height=300&seq=gallery1&orientation=squarish" alt="Restoran İç Mekan" class="w-full h-48 object-cover object-top">
+                </div>
+                <div class="gallery-item rounded-lg overflow-hidden shadow-lg fade-in">
+                    <img src="https://readdy.ai/api/search-image?query=Professional%20food%20plating%2C%20gourmet%20Turkish%20cuisine%20presentation%2C%20artistic%20food%20styling%2C%20elegant%20restaurant%20dish%2C%20sophisticated%20culinary%20artistry%2C%20professional%20food%20photography%2C%20luxury%20dining%20experience&width=300&height=300&seq=gallery2&orientation=squarish" alt="Yemek Sunumu" class="w-full h-48 object-cover object-top">
+                </div>
+                <div class="gallery-item rounded-lg overflow-hidden shadow-lg fade-in">
+                    <img src="https://readdy.ai/api/search-image?query=Restaurant%20bar%20area%20with%20premium%20spirits%2C%20elegant%20bar%20design%2C%20sophisticated%20cocktail%20preparation%2C%20luxury%20restaurant%20bar%2C%20professional%20bartender%2C%20warm%20golden%20lighting%2C%20high-end%20bar%20atmosphere&width=300&height=300&seq=gallery3&orientation=squarish" alt="Bar Alanı" class="w-full h-48 object-cover object-top">
+                </div>
+                <div class="gallery-item rounded-lg overflow-hidden shadow-lg fade-in">
+                    <img src="https://readdy.ai/api/search-image?query=Chef%20preparing%20food%20in%20professional%20kitchen%2C%20culinary%20artistry%2C%20modern%20restaurant%20kitchen%2C%20professional%20food%20preparation%2C%20sophisticated%20cooking%20techniques%2C%20high-end%20kitchen%20environment%2C%20culinary%20expertise&width=300&height=300&seq=gallery4&orientation=squarish" alt="Mutfak" class="w-full h-48 object-cover object-top">
+                </div>
+                <div class="gallery-item rounded-lg overflow-hidden shadow-lg fade-in">
+                    <img src="https://readdy.ai/api/search-image?query=Romantic%20dinner%20setting%2C%20elegant%20table%20for%20two%2C%20candle%20lighting%2C%20luxury%20restaurant%20ambiance%2C%20sophisticated%20dining%20atmosphere%2C%20intimate%20dining%20experience%2C%20warm%20golden%20lighting&width=300&height=300&seq=gallery5&orientation=squarish" alt="Romantik Akşam Yemeği" class="w-full h-48 object-cover object-top">
+                </div>
+                <div class="gallery-item rounded-lg overflow-hidden shadow-lg fade-in">
+                    <img src="https://readdy.ai/api/search-image?query=Wine%20cellar%20with%20premium%20bottles%2C%20elegant%20wine%20storage%2C%20sophisticated%20wine%20collection%2C%20luxury%20restaurant%20wine%20cellar%2C%20professional%20wine%20presentation%2C%20warm%20ambient%20lighting&width=300&height=300&seq=gallery6&orientation=squarish" alt="Şarap Mahzeni" class="w-full h-48 object-cover object-top">
+                </div>
+                <div class="gallery-item rounded-lg overflow-hidden shadow-lg fade-in">
+                    <img src="https://readdy.ai/api/search-image?query=Restaurant%20terrace%20with%20city%20view%2C%20outdoor%20dining%20area%2C%20elegant%20terrace%20design%2C%20sophisticated%20outdoor%20restaurant%20setting%2C%20luxury%20dining%20terrace%2C%20warm%20evening%20lighting&width=300&height=300&seq=gallery7&orientation=squarish" alt="Terras" class="w-full h-48 object-cover object-top">
+                </div>
+                <div class="gallery-item rounded-lg overflow-hidden shadow-lg fade-in">
+                    <img src="https://readdy.ai/api/search-image?query=Dessert%20presentation%2C%20elegant%20Turkish%20dessert%20plating%2C%20artistic%20dessert%20styling%2C%20luxury%20restaurant%20dessert%2C%20sophisticated%20sweet%20presentation%2C%20professional%20food%20photography&width=300&height=300&seq=gallery8&orientation=squarish" alt="Tatlı Sunumu" class="w-full h-48 object-cover object-top">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="font-playfair text-4xl md:text-5xl font-bold text-gray-800 mb-4">İletişim & Rezervasyon</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">Unutulmaz bir yemek deneyimi için rezervasyon yapın</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="fade-in">
+                    <div class="bg-gray-50 rounded-lg p-8">
+                        <h3 class="font-playfair text-2xl font-semibold text-gray-800 mb-6">Rezervasyon Formu</h3>
+                        <form class="space-y-6">
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Ad Soyad</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300" placeholder="Adınız ve soyadınız">
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Telefon</label>
+                                    <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300" placeholder="0532 123 45 67">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Kişi Sayısı</label>
+                                    <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300 pr-8">
+                                        <option>2 Kişi</option>
+                                        <option>3 Kişi</option>
+                                        <option>4 Kişi</option>
+                                        <option>5+ Kişi</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Tarih</label>
+                                    <input type="date" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Saat</label>
+                                    <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300 pr-8">
+                                        <option>19:00</option>
+                                        <option>19:30</option>
+                                        <option>20:00</option>
+                                        <option>20:30</option>
+                                        <option>21:00</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Özel İstekler</label>
+                                <textarea rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300" placeholder="Özel günler, alerjiler veya diğer istekleriniz..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-primary hover:bg-yellow-600 text-white py-4 !rounded-button font-semibold text-lg transition-all duration-300 hover:scale-105 whitespace-nowrap">
+                                Rezervasyon Yap
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="fade-in">
+                    <div class="mb-8">
+                        <h3 class="font-playfair text-2xl font-semibold text-gray-800 mb-6">İletişim Bilgileri</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 flex items-center justify-center mr-4">
+                                    <i class="ri-map-pin-line text-primary ri-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-800">Adres</p>
+                                    <p class="text-gray-600">Nişantaşı Mahallesi, Teşvikiye Caddesi No:45, Şişli/İstanbul</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 flex items-center justify-center mr-4">
+                                    <i class="ri-phone-line text-primary ri-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-800">Telefon</p>
+                                    <p class="text-gray-600">+90 212 555 0123</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 flex items-center justify-center mr-4">
+                                    <i class="ri-mail-line text-primary ri-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-800">E-posta</p>
+                                    <p class="text-gray-600">info@lezzetduragi.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 flex items-center justify-center mr-4">
+                                    <i class="ri-time-line text-primary ri-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-800">Çalışma Saatleri</p>
+                                    <p class="text-gray-600">Pazartesi - Pazar: 12:00 - 24:00</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-100 rounded-lg h-64 flex items-center justify-center" style="background-image: url('https://public.readdy.ai/gen_page/map_placeholder_1280x720.png'); background-size: cover; background-position: center;">
+                        <div class="bg-white bg-opacity-90 px-4 py-2 rounded-lg">
+                            <p class="text-gray-800 font-medium">Lezzet Durağı</p>
+                            <p class="text-gray-600 text-sm">Nişantaşı, İstanbul</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="fade-in">
+                    <h3 class="font-pacifico text-2xl text-primary mb-4">Lezzet Durağı</h3>
+                    <p class="text-gray-300 mb-4">İstanbul'un en seçkin lezzet deneyimi. Geleneksel Türk mutfağının modern yorumları.</p>
+                    <div class="flex space-x-4">
+                        <div class="w-8 h-8 flex items-center justify-center">
+                            <i class="ri-facebook-fill text-gray-300 hover:text-primary transition-colors duration-300 cursor-pointer"></i>
+                        </div>
+                        <div class="w-8 h-8 flex items-center justify-center">
+                            <i class="ri-instagram-fill text-gray-300 hover:text-primary transition-colors duration-300 cursor-pointer"></i>
+                        </div>
+                        <div class="w-8 h-8 flex items-center justify-center">
+                            <i class="ri-twitter-fill text-gray-300 hover:text-primary transition-colors duration-300 cursor-pointer"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-in">
+                    <h4 class="font-semibold text-lg mb-4">Hızlı Linkler</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-300 hover:text-primary transition-colors duration-300">Anasayfa</a></li>
+                        <li><a href="#menu" class="text-gray-300 hover:text-primary transition-colors duration-300">Menü</a></li>
+                        <li><a href="#about" class="text-gray-300 hover:text-primary transition-colors duration-300">Hakkımızda</a></li>
+                        <li><a href="#contact" class="text-gray-300 hover:text-primary transition-colors duration-300">İletişim</a></li>
+                    </ul>
+                </div>
+                
+                <div class="fade-in">
+                    <h4 class="font-semibold text-lg mb-4">İletişim</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>Nişantaşı Mah. Teşvikiye Cad. No:45</li>
+                        <li>Şişli/İstanbul</li>
+                        <li>+90 212 555 0123</li>
+                        <li>info@lezzetduragi.com</li>
+                    </ul>
+                </div>
+                
+                <div class="fade-in">
+                    <h4 class="font-semibold text-lg mb-4">Newsletter</h4>
+                    <p class="text-gray-300 mb-4">Özel kampanyalardan haberdar olun</p>
+                    <div class="flex">
+                        <input type="email" placeholder="E-posta adresiniz" class="flex-1 px-4 py-2 bg-gray-800 border border-gray-700 rounded-l-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+                        <button class="bg-primary hover:bg-yellow-600 px-4 py-2 rounded-r-lg transition-colors duration-300 whitespace-nowrap">
+                            <div class="w-4 h-4 flex items-center justify-center">
+                                <i class="ri-send-plane-line"></i>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p class="text-gray-300">&copy; 2025 Lezzet Durağı. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script id="loading-animation">
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                document.getElementById('loadingScreen').classList.add('hidden');
+            }, 1500);
+        });
+    </script>
+
+    <script id="navbar-scroll">
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbar = document.getElementById('navbar');
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('navbar-transparent');
+                } else {
+                    navbar.classList.remove('navbar-transparent');
+                }
+            });
+        });
+    </script>
+
+    <script id="mobile-menu">
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const closeMobileMenu = document.getElementById('closeMobileMenu');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.add('open');
+            });
+            
+            closeMobileMenu.addEventListener('click', function() {
+                mobileMenu.classList.remove('open');
+            });
+            
+            mobileMenu.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    mobileMenu.classList.remove('open');
+                }
+            });
+        });
+    </script>
+
+    <script id="fade-in-animation">
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+
+    <script id="menu-filter">
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('[data-category]');
+            const menuItems = document.querySelectorAll('.menu-card');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('bg-primary', 'text-white');
+                        btn.classList.add('text-gray-600');
+                    });
+                    
+                    this.classList.add('bg-primary', 'text-white');
+                    this.classList.remove('text-gray-600');
+                    
+                    menuItems.forEach(item => {
+                        if (category === 'all' || item.getAttribute('data-category') === category) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+
+    <script id="smooth-scroll">
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
